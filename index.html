@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicado Importante | Araújo's Organizações</title>
+    <style>
+        /* --- RESET E ESTILOS BÁSICOS --- */
+        :root {
+            --primary-dark: #0a192f; /* Azul Marinho Corporativo */
+            --primary-light: #112240;
+            --accent: #c5a059; /* Dourado Corporativo */
+            --text-main: #333333;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --bg-body: #0a192f; /* Fundo agora é o azul da paleta */
+            --shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-wrapper {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- ÁREA DA LOGO (Topo) --- */
+        .logo-container {
+            width: 100%;
+            text-align: center;
+            padding: 0 0 40px 0;
+        }
+
+        .logo-img {
+            max-width: 170px;
+            height: auto;
+            /* Filtro opcional para a logo brilhar no fundo escuro se ela for escura */
+            /* filter: brightness(0) invert(1); */
+        }
+
+        /* --- CARD DO COMUNICADO --- */
+        .announcement-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            width: 100%;
+            border-top: 6px solid var(--accent);
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- CONTEÚDO DE TEXTO --- */
+        .card-content {
+            padding: 50px;
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-tag {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .date {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- ESTILIZAÇÃO DO TEXTO DO COMUNICADO --- */
+        .text-body p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: var(--text-main);
+        }
+
+        .salutation {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        /* Caixa de Alerta (Inconsistências) */
+        .alert-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .alert-box p {
+            margin-bottom: 0;
+            color: #1e40af;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Seção de Destaque (Ação Necessária) */
+        .action-section {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .action-section h2 {
+            font-size: 19px;
+            color: #92400e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .focus-point {
+            list-style: none;
+        }
+
+        .focus-point li {
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .focus-point li::before {
+            content: '👉';
+        }
+
+        .instruction-text {
+            font-size: 16px !important;
+            color: var(--text-muted) !important;
+            margin-left: 32px;
+        }
+
+        /* --- RODAPÉ DO CARD --- */
+        .card-footer {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        .signature {
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-size: 18px;
+        }
+
+        /* --- ANIMAÇÃO --- */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 650px) {
+            body { padding: 20px 15px; }
+            .card-content { padding: 30px; }
+            h1 { font-size: 24px; }
+            .instruction-text { margin-left: 0; margin-top: 10px; }
+        }
+        .links-container {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 20px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .link-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .link-card img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+
+        
+
+        <main class="announcement-card">
+            
+            <div class="card-content">
+                <header class="card-header">
+                    <div>
+                        <span class="status-tag">Importante</span>
+                    <h1>Orientações: Imposto de Renda</h1>
+                    <p class="date">Rua Manoel Pedro Júnior - 308 (Mauá - SP)</p>
+                    <p class="date">WhatsApp - (11) 97097-0604</p>
+                    <p class="date">Fixo - 1131868500</p>
+                    </div>
+                    <div>
+                        <img src="./arj.png" alt="Araújo's Organizações" class="logo-img">
+                    </div>
+                </header>
+
+                <article class="text-body">
+                    <p class="salutation">Prezados Clientes,</p>
+                    
+                    <p>A <strong>Araújo's Organizações</strong> orienta que reforcem junto aos seus colaboradores um cuidado essencial no preenchimento da Declaração de Ajuste Anual do IMPOSTO DE RENDA.</p>
+
+                    <div class="alert-box">
+                        <p>Embora a Declaração Pré-Preenchida ofereça praticidade, temos observado inconsistências nos dados importados automaticamente pela base da Receita Federal.</p>
+                    </div>
+
+                    <div class="action-section">
+                        <h2>Foco na Conformidade Fiscal</h2>
+                        <ul class="focus-point">
+                            <li>INFORME DE RENDIMENTOS</li>
+                        </ul>
+                        <p class="instruction-text">Deste modo, para evitar a retenção em malha fina e divergências fiscais, é fundamental que os funcionários utilizem <strong>exclusivamente o Informe de Rendimentos fornecido pela empresa</strong> para o PREENCHIMENTO da declaração.</p>
+                    </div>
+
+                    <p>Pedimos a colaboração de todos para que essas informações cheguem aos seus funcionários o quanto antes, garantindo a conformidade e a segurança jurídica de todos.</p>
+                </article>
+
+                <footer class="card-footer">
+                    <p>Atenciosamente,</p>
+                    <p class="signature">Araújo's Organizações</p>
+                    <br>
+                    <hr>
+
+                    <p style="text-align: center;">@araujosorganizacoes</p> <br>
+                </footer>
+
+                <main class="links-container">
+    <a href="https://api.whatsapp.com/send/?phone=5511970970604" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="">
+        <span>WhatsApp</span>
+    </a>
+
+    <a href="https://www.instagram.com/araujosorganizacoes/" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="">
+        <span>Instagram</span>
+    </a>
+
+    <a href="https://www.youtube.com/@araujosorganizacoes3949" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="">
+        <span>YouTube</span>
+    </a>
+
+    <a href="https://x.com/arajosorganiz1" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968830.png" alt="">
+        <span>Twitter / X</span>
+    </a>
+
+    <a href="https://www.facebook.com/araujo.luis.henrique" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="">
+        <span>Facebook</span>
+    </a>
+
+    <a href="https://www.araujosorganizacoes.com.br/" class="link-card" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" alt="">
+        <span>Nosso Website</span>
+    </a>
+</main>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
